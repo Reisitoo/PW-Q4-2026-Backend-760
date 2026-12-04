@@ -1,6 +1,73 @@
-@PW_Q4_2026_Backend_760_HostAddress = http://localhost:5223
+@host = http://localhost:5223
+# Pegar aquí el token que devuelve el login
+@token = PEGAR_TOKEN_AQUI
 
-GET {{PW_Q4_2026_Backend_760_HostAddress}}/weatherforecast/
-Accept: application/json
+### Registro de estudiante
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "fullName": "Estudiante Prueba",
+  "email": "estudiante@prueba.com",
+  "password": "123456",
+  "career": "Ingeniería en Sistemas",
+  "accountNumber": "20201000123"
+}
+
+### Registro de empresa (queda Pendiente)
+POST {{host}}/api/auth/register-company
+Content-Type: application/json
+
+{
+  "fullName": "Responsable Empresa",
+  "email": "empresa@prueba.com",
+  "password": "123456",
+  "companyName": "Empresa Demo S.A.",
+  "phone": "9999-9999",
+  "address": "San Pedro Sula",
+  "description": "Empresa de pruebas"
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "estudiante@prueba.com",
+  "password": "123456"
+}
+
+### Recuperar contraseña
+POST {{host}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "estudiante@prueba.com"
+}
+
+### Mi perfil
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Renovar token
+POST {{host}}/api/auth/refresh
+Authorization: Bearer {{token}}
+
+### [Admin] Listar estudiantes
+GET {{host}}/api/users?role=Estudiante
+Authorization: Bearer {{token}}
+
+### [Admin] Habilitar estudiante (reemplazar USER_ID)
+PUT {{host}}/api/users/USER_ID/enable
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "career": "Ingeniería en Sistemas",
+  "accountNumber": "20201000123",
+  "requirementsMet": true
+}
+
+### [Admin] Desactivar usuario
+PUT {{host}}/api/users/USER_ID/deactivate
+Authorization: Bearer {{token}}

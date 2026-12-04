@@ -5,6 +5,8 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>PW_Q4_2026_Backend_760</RootNamespace>
+        <UserSecretsId>5e9c1f1a-7d3b-4a6e-9c2d-760a1b2c3d4e</UserSecretsId>
+        <UseAppHost>false</UseAppHost>
     </PropertyGroup>
 
     <ItemGroup>

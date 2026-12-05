@@ -4,7 +4,7 @@ using PW_Q4_2026_Backend_760.Constants;
 namespace PW_Q4_2026_Backend_760.Models;
 
 [FirestoreData]
-public class Position
+public class Plazas
 {
     [FirestoreDocumentId] public string Id { get; set; } = string.Empty;
     [FirestoreProperty] public string CompanyId { get; set; } = string.Empty;

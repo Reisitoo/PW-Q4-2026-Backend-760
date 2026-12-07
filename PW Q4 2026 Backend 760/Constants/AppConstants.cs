@@ -17,6 +17,7 @@ public static class Collections
     public const string Applications = "Applications";
     public const string Internships = "Internships";
     public const string LogEntries = "LogEntries";
+    public const string Notifications = "Notifications";
 }
 
 public static class AppClaims

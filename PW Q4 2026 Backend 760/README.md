@@ -48,7 +48,7 @@ Archivos: `Controllers/LogbookController.cs`, `Services/LogbookService.cs`, `DTO
 | PUT | `/api/logbook/{id}` | Estudiante | Corrige una entrada `Pendiente` o `Rechazada` |
 | PUT | `/api/logbook/{id}/validate` | Empresa* | Valida las horas (comentario opcional) |
 | PUT | `/api/logbook/{id}/reject` | Empresa* | Rechaza las horas (comentario obligatorio) |
-| PUT | `/api/internships/{internshipId}/final-evaluation` | Empresa* | Registra evaluación y calificación (0–100) |
+| PUT | `/api/internships/{internshipId}/evaluation` | Empresa* | Registra evaluación y calificación (0–100). Requiere las horas validadas completas (módulo de prácticas) |
 
 \* Solo sobre sus propios datos: el estudiante ve su práctica; la empresa, las de la empresa de la que es responsable.
 
@@ -58,19 +58,17 @@ Archivos: `Controllers/LogbookController.cs`, `Services/LogbookService.cs`, `DTO
 - Una entrada `Rechazada` queda con el comentario de la empresa; si el estudiante la corrige vuelve a `Pendiente`.
 - Fecha no futura; horas entre 0.25 y 24; máximo 24 h por día; no se pueden registrar más horas que las requeridas por la práctica (las rechazadas no cuentan).
 - Solo se registran horas mientras la práctica está `EnCurso`.
-- La evaluación final exige que las horas **validadas** alcancen las requeridas, solo se registra una vez y deja un registro en `StatusHistory` de la práctica.
+- La evaluación final (`PUT /api/internships/{id}/evaluation`, módulo de prácticas) exige que las horas **validadas** alcancen las requeridas y deja un registro en el `StatusHistory` de la práctica.
 - Cada revisión guarda `ReviewedBy`, `ReviewedAt` y `ReviewComment` (trazabilidad).
 
 ### Flujo de prueba (Escenarios 5 y 6)
 1. Estudiante `POST .../logbook` → `Pendiente`.
 2. Empresa `GET .../logbook?status=Pendiente` y `PUT .../validate` (o `/reject` con comentario).
 3. Estudiante `GET .../logbook/progress` → ve el avance actualizado.
-4. Al completar las horas validadas, la empresa hace `PUT .../final-evaluation`.
+4. Al completar las horas validadas, la empresa hace `PUT /api/internships/{id}/evaluation`.
 5. El cierre de la práctica y la constancia los hace la coordinación (módulo de prácticas).
 
-> La práctica (`Internships`) la crea el módulo de aceptación de ofertas. Para probar la bitácora antes de que esté listo,
-> crea un documento a mano en Firestore con: `StudentId`, `CompanyId`, `PositionId`, `ApplicationId`, `RequiredHours` (número),
-> `Status = "EnCurso"`, `StartedAt`, `CreatedAt`, `UpdatedAt` y `StatusHistory = []`.
+> La práctica (`Internships`) se crea cuando el estudiante acepta la oferta (`POST /api/internships/offers/{applicationId}/accept`); su id es el de la postulación.
 
 ### Recomendación de seguridad (Firestore)
 El backend usa credenciales de administrador, así que las reglas de Firestore no lo limitan. Para reforzar la inmutabilidad

@@ -76,7 +76,7 @@ Authorization: Bearer {{token}}
 # =====================================================================
 #  BITÁCORA, VALIDACIÓN DE HORAS Y EVALUACIÓN FINAL
 #  Cambiar @token según el rol de cada petición (Estudiante / Empresa / Admin).
-#  @internshipId = id de un documento de la colección Internships (EnCurso).
+#  @internshipId = id de la práctica (es el mismo id de la postulación aceptada).
 #  @logEntryId   = id que devuelve el POST de la bitácora.
 # =====================================================================
 @internshipId = PEGAR_ID_PRACTICA
@@ -179,7 +179,7 @@ PUT {{host}}/api/logbook/{{logEntryId}}/validate
 Authorization: Bearer {{token}}
 
 ### [Empresa] Evaluación final (409 si aún no se completan las horas validadas)
-PUT {{host}}/api/internships/{{internshipId}}/final-evaluation
+PUT {{host}}/api/internships/{{internshipId}}/evaluation
 Authorization: Bearer {{token}}
 Content-Type: application/json
 

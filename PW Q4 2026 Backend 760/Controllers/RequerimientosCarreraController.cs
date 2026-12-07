@@ -8,7 +8,7 @@ using PW_Q4_2026_Backend_760.Services;
 namespace PW_Q4_2026_Backend_760.Controllers;
 
 [ApiController]
-[Route("api/requerimentos-carrera")]
+[Route("api/requerimientos-carrera")]
 [Authorize]
 public class RequerimientosCarreraController : ControllerBase
 {
@@ -19,14 +19,14 @@ public class RequerimientosCarreraController : ControllerBase
         _Carreras = Carreras;
     }
     [HttpGet]
-    public async Task<ActionResult< List<RequerimientosCarreraDto>>> List() => 
+    public async Task<ActionResult<List<RequerimientosCarreraDto>>> List() =>
         Ok((await _Carreras.ListAsync()).Select(RequerimientosCarreraDto.From).ToList());
 
     [HttpPut]
     [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult<RequerimientosCarreraDto>> Set(SetRequerimientosCarreraDto dto) =>
-        Ok(RequerimientosCarreraDto.From(await _Carreras.setAsync(dto.Career, dto.RequiredHours), User.GetUserId()));
+        Ok(RequerimientosCarreraDto.From(await _Carreras.SetAsync(dto.Career, dto.RequiredHours, User.GetUserId())));
 
 
-    }
-    
+}
+

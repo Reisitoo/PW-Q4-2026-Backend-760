@@ -7,9 +7,12 @@ using System.Runtime.CompilerServices;
 
 namespace PW_Q4_2026_Backend_760.Controllers;
 
+[ApiController]
+[Route("api/plazas")]
+[Authorize]
 public class PlazasController : ControllerBase
 {
-    private const string AdminOrCompany = Roles.Admin + "." + Roles.Empresa;
+    private const string AdminOrCompany = Roles.Admin + "," + Roles.Empresa;
 
     private readonly PlazasService _Plazas;
 
@@ -31,12 +34,11 @@ public class PlazasController : ControllerBase
     public async Task<ActionResult<PlazasDto>> Create(PlazasInputDto dto)
     {
         var plazas = await _Plazas.CreateAsync(Caller.From(User), dto);
-        return CreatedAtAction(nameof(Get), new { id = plazas.id }, PlazasDto.From(plazas, 0));
+        return CreatedAtAction(nameof(Get), new { id = plazas.Id }, PlazasDto.From(plazas, 0));
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = Roles.Admin)]
-    [Authorize(Roles = Roles.Empresa)]
+    [Authorize(Roles = AdminOrCompany)]
     public async Task<ActionResult<PlazasDto>> Update(String id, PlazasInputDto dto) =>
         Ok(PlazasDto.From(await _Plazas.UpdateAsync(Caller.From(User), id, dto)));
 
@@ -51,10 +53,9 @@ public class PlazasController : ControllerBase
         Ok(PlazasDto.From(await _Plazas.SuspenderAsync(Caller.From(User).UserId, id, dto?.Comment)));
 
     [HttpPut("{id}/cerrar")]
-    [Authorize(Roles = Roles.Admin)]
-    [Authorize(Roles = Roles.Empresa)]
+    [Authorize(Roles = AdminOrCompany)]
     public async Task<ActionResult<PlazasDto>> Close(string id, StatusCommentDto? dto) =>
         Ok(PlazasDto.From(await _Plazas.CloseAsync(Caller.From(User), id, dto?.Comment)));
-    
+
 }
 

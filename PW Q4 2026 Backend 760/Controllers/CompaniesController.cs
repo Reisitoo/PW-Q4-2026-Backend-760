@@ -39,7 +39,7 @@ public class CompaniesController : ControllerBase
     [HttpPut("editar-datos")]
     [Authorize(Roles = Roles.Empresa)]
     public async Task<ActionResult<CompaniesDto>> UpdateMine(ActualizarCompaniesDto dto) =>
-        Ok(CompaniesDto.From(await _companies.GetOrThrowAsync(MyCompanyId() )));
+        Ok(CompaniesDto.From(await _companies.UpdateAsync(MyCompanyId(), dto)));
 
     [HttpGet("{id}")]
     [Authorize(Roles = Roles.Admin)]
@@ -61,7 +61,7 @@ public class CompaniesController : ControllerBase
     public async Task<ActionResult<CompaniesDto>> Rechazada(string id) =>
         Ok(CompaniesDto.From(await _companies.ReviewAsync(id, CompanyStatus.Rechazada, User.GetUserId())));
 
-    
+
     [HttpPut("{id}/desactivar")]
     [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult<CompaniesDto>> Desactivar(string id)
@@ -80,11 +80,9 @@ public class CompaniesController : ControllerBase
         User.GetCompanyId() ?? throw AppException.Forbidden("Esta cuenta no pertenece a ninguna empresa asociada");
 }
 
-}
 
 
 
 
-    
 
 

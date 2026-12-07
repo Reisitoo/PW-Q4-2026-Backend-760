@@ -6,6 +6,8 @@ public static partial class ModuleRegistration
 {
     static partial void AddCompaniesModule(IServiceCollection services)
     {
-        services.AddScoped<ReportesService>();
+        services.AddScoped<CompaniesService>();
+        services.AddScoped<RequerimientosCarreraService>();
+        services.AddScoped<PlazasService>();
     }
 }

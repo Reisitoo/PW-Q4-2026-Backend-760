@@ -20,7 +20,7 @@ public class Plazas
     [FirestoreProperty] public string Schedule { get; set; } = string.Empty;
     [FirestoreProperty] public string Duration { get; set; } = string.Empty;
     [FirestoreProperty] public string Functions { get; set; } = string.Empty;
-    [FirestoreProperty] public string Status { get; set; } = PositionStatus.EnRevision;
+    [FirestoreProperty] public string Status { get; set; } = PlazasStatus.EnRevision;
     [FirestoreProperty] public List<StatusChange> StatusHistory { get; set; } = new();
     [FirestoreProperty] public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     [FirestoreProperty] public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

@@ -26,4 +26,7 @@ public static class NotificationType
     public const string NuevaPostulacion = "NuevaPostulacion";       // para la empresa
     public const string EstadoPostulacion = "EstadoPostulacion";     // para el estudiante
     public const string OfertaRecibida = "OfertaRecibida";           // para el estudiante
+    public const string OfertaAceptada = "OfertaAceptada";           // para la empresa
+    public const string OfertaRechazada = "OfertaRechazada";         // para la empresa
+    public const string PracticaFinalizada = "PracticaFinalizada";   // para el estudiante (constancia lista)
 }

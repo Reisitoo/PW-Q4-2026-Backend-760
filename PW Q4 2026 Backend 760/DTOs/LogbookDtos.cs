@@ -32,17 +32,6 @@ public class RejectLogEntryDto
     public string Comment { get; set; } = string.Empty;
 }
 
-/// <summary>Evaluación final del practicante, registrada por la empresa.</summary>
-public class FinalEvaluationDto
-{
-    [Required(ErrorMessage = "La evaluación es obligatoria.")]
-    [StringLength(2000, MinimumLength = 10, ErrorMessage = "La evaluación debe tener entre 10 y 2000 caracteres.")]
-    public string Evaluation { get; set; } = string.Empty;
-
-    [Range(0, 100, ErrorMessage = "La calificación debe estar entre 0 y 100.")]
-    public double Score { get; set; }
-}
-
 public class LogEntryDto
 {
     public string Id { get; set; } = string.Empty;

@@ -7,7 +7,7 @@ using PW_Q4_2026_Backend_760.Services;
 
 namespace PW_Q4_2026_Backend_760.Controllers;
 
-/// <summary>Bitácora de actividades, validación de horas, progreso y evaluación final.</summary>
+/// <summary>Bitácora de actividades, validación de horas y progreso.</summary>
 [ApiController]
 [Route("api")]
 [Authorize]
@@ -59,20 +59,4 @@ public class LogbookController : ControllerBase
     [Authorize(Roles = Roles.Empresa)]
     public async Task<ActionResult<LogEntryDto>> Reject(string id, RejectLogEntryDto dto) =>
         Ok(LogEntryDto.From(await _logbook.RejectAsync(id, User.GetUserId(), dto.Comment)));
-
-    /// <summary>[Empresa] Registra la evaluación final (requiere completar las horas validadas).</summary>
-    [HttpPut("internships/{internshipId}/final-evaluation")]
-    [Authorize(Roles = Roles.Empresa)]
-    public async Task<IActionResult> FinalEvaluation(string internshipId, FinalEvaluationDto dto)
-    {
-        var internship = await _logbook.SetFinalEvaluationAsync(internshipId, User.GetUserId(), dto);
-        return Ok(new
-        {
-            internship.Id,
-            internship.FinalEvaluation,
-            internship.FinalScore,
-            internship.Status,
-            internship.UpdatedAt
-        });
-    }
 }

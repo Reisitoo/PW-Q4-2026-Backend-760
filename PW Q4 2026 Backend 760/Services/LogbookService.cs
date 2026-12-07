@@ -8,7 +8,7 @@ namespace PW_Q4_2026_Backend_760.Services;
 
 /// <summary>
 /// Bitácora de la práctica: registro de horas, validación/rechazo por el responsable de la empresa,
-/// inmutabilidad de las horas validadas, progreso y evaluación final.
+/// inmutabilidad de las horas validadas y progreso. La evaluación final vive en InternshipsService.
 /// Las operaciones que cambian estado usan transacciones de Firestore para que
 /// una hora validada nunca pueda modificarse por una escritura concurrente.
 /// </summary>
@@ -227,65 +227,6 @@ public class LogbookService
 
         var entries = await GetEntriesAsync(internshipId);
         return BuildProgress(internship, entries);
-    }
-
-    // ------------------------------------------------------------------
-    // Empresa: evaluación final
-    // ------------------------------------------------------------------
-
-    public async Task<Internship> SetFinalEvaluationAsync(string internshipId, string reviewerId, FinalEvaluationDto dto)
-    {
-        var internshipRef = _internships.Document(internshipId);
-
-        return await _db.RunTransactionAsync(async tx =>
-        {
-            var internshipSnap = await tx.GetSnapshotAsync(internshipRef);
-            if (!internshipSnap.Exists) throw AppException.NotFound("Práctica no encontrada.");
-            var internship = internshipSnap.ConvertTo<Internship>();
-
-            var companySnap = await tx.GetSnapshotAsync(_companies.Document(internship.CompanyId));
-            if (!companySnap.Exists) throw AppException.NotFound("Empresa no encontrada.");
-            if (companySnap.ConvertTo<Company>().OwnerUserId != reviewerId)
-                throw AppException.Forbidden("Solo el responsable de la empresa puede registrar la evaluación final.");
-
-            if (internship.Status != InternshipStatus.EnCurso)
-                throw AppException.Conflict("La práctica ya no está en curso.");
-            if (internship.FinalEvaluation is not null)
-                throw AppException.Conflict("La evaluación final ya fue registrada.");
-
-            var entriesSnap = await tx.GetSnapshotAsync(_entries.WhereEqualTo(nameof(LogEntry.InternshipId), internshipId));
-            var validated = entriesSnap.Documents
-                .Select(d => d.ConvertTo<LogEntry>())
-                .Where(e => e.Status == LogEntryStatus.Validada)
-                .Sum(e => e.Hours);
-
-            if (validated < internship.RequiredHours)
-                throw AppException.Conflict(
-                    $"El practicante aún no completa las horas requeridas (validadas {validated} de {internship.RequiredHours}).");
-
-            var now = DateTime.UtcNow;
-            var evaluation = dto.Evaluation.Trim();
-            internship.StatusHistory.Add(new StatusChange
-            {
-                Status = "EvaluacionRegistrada",
-                ChangedBy = reviewerId,
-                At = now,
-                Comment = "Evaluación final registrada por la empresa."
-            });
-
-            tx.Update(internshipRef, new Dictionary<string, object>
-            {
-                [nameof(Internship.FinalEvaluation)] = evaluation,
-                [nameof(Internship.FinalScore)] = dto.Score,
-                [nameof(Internship.StatusHistory)] = internship.StatusHistory,
-                [nameof(Internship.UpdatedAt)] = now
-            });
-
-            internship.FinalEvaluation = evaluation;
-            internship.FinalScore = dto.Score;
-            internship.UpdatedAt = now;
-            return internship;
-        });
     }
 
     // ------------------------------------------------------------------

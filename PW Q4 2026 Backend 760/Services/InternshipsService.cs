@@ -324,7 +324,12 @@ public class InternshipsService
             EnsureCompanyOwns(caller, current);
             if (current.Status != InternshipStatus.EnCurso)
                 throw AppException.Conflict("La práctica ya fue finalizada; no se puede modificar la evaluación.");
-
+            
+            // La evaluación final solo se registra cuando las horas validadas completan las requeridas.
+            var validatedHours = await ValidatedHoursAsync(id, q => transaction.GetSnapshotAsync(q));
+            if (validatedHours < current.RequiredHours)
+                throw AppException.Conflict($"El practicante aún no completa las horas requeridas (validadas {validatedHours:0.##} de {current.RequiredHours:0.##}).");
+            
             var now = DateTime.UtcNow;
             current.FinalEvaluation = evaluation.Trim();
             current.FinalScore = score;

@@ -18,6 +18,7 @@ public class RequerimientosCarreraController : ControllerBase
     {
         _Carreras = Carreras;
     }
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<List<RequerimientosCarreraDto>>> List() =>
         Ok((await _Carreras.ListAsync()).Select(RequerimientosCarreraDto.From).ToList());

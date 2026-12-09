@@ -13,10 +13,11 @@ public static class Collections
 {
     public const string Users = "Users";
     public const string Companies = "Companies";
-    public const string Positions = "Positions";
+    public const string Plazas = "Plazas";
     public const string Applications = "Applications";
     public const string Internships = "Internships";
     public const string LogEntries = "LogEntries";
+    public const string Notifications = "Notifications";
 }
 
 public static class AppClaims
@@ -31,7 +32,7 @@ public static class CompanyStatus
     public const string Rechazada = "Rechazada";
 }
 
-public static class PositionStatus
+public static class PlazasStatus
 {
     public const string EnRevision = "EnRevision";
     public const string Publicada = "Publicada";

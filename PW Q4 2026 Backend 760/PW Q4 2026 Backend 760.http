@@ -71,3 +71,119 @@ Content-Type: application/json
 ### [Admin] Desactivar usuario
 PUT {{host}}/api/users/USER_ID/deactivate
 Authorization: Bearer {{token}}
+
+
+# =====================================================================
+#  BITÁCORA, VALIDACIÓN DE HORAS Y EVALUACIÓN FINAL
+#  Cambiar @token según el rol de cada petición (Estudiante / Empresa / Admin).
+#  @internshipId = id de la práctica (es el mismo id de la postulación aceptada).
+#  @logEntryId   = id que devuelve el POST de la bitácora.
+# =====================================================================
+@internshipId = PEGAR_ID_PRACTICA
+@logEntryId = PEGAR_ID_ENTRADA
+
+### [Estudiante] Registrar actividad (queda Pendiente)
+POST {{host}}/api/internships/{{internshipId}}/logbook
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "hours": 4,
+  "description": "Desarrollo de pantallas de login con Angular Material"
+}
+
+### [Estudiante] Error esperado 400: fecha futura
+POST {{host}}/api/internships/{{internshipId}}/logbook
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2030-01-01",
+  "hours": 4,
+  "description": "Actividad con fecha futura"
+}
+
+### [Estudiante] Error esperado 400: horas fuera de rango
+POST {{host}}/api/internships/{{internshipId}}/logbook
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "hours": 0,
+  "description": "Actividad sin horas"
+}
+
+### [Estudiante / Empresa / Admin] Listar bitácora
+GET {{host}}/api/internships/{{internshipId}}/logbook
+Authorization: Bearer {{token}}
+
+### [Empresa] Listar solo las pendientes de revisión
+GET {{host}}/api/internships/{{internshipId}}/logbook?status=Pendiente
+Authorization: Bearer {{token}}
+
+### [Estudiante / Empresa / Admin] Progreso de horas (registradas, validadas, pendientes)
+GET {{host}}/api/internships/{{internshipId}}/logbook/progress
+Authorization: Bearer {{token}}
+
+### [Estudiante] Corregir una entrada Pendiente o Rechazada (si está Validada responde 409)
+PUT {{host}}/api/logbook/{{logEntryId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "hours": 5,
+  "description": "Desarrollo de pantallas de login y guards de rutas"
+}
+
+### [Empresa] Validar horas (comentario opcional). Después es inmutable
+PUT {{host}}/api/logbook/{{logEntryId}}/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "comment": "Horas confirmadas, buen trabajo"
+}
+
+### [Empresa] Rechazar horas (comentario obligatorio)
+PUT {{host}}/api/logbook/{{logEntryId}}/reject
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "comment": "La descripción no detalla la actividad realizada"
+}
+
+### [Empresa] Error esperado 400: rechazar sin comentario
+PUT {{host}}/api/logbook/{{logEntryId}}/reject
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "comment": ""
+}
+
+### [Empresa] Error esperado 409: volver a validar/modificar una hora ya Validada
+PUT {{host}}/api/logbook/{{logEntryId}}/reject
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "comment": "Intento de cambiar una hora validada"
+}
+
+### [Estudiante] Error esperado 403: el estudiante no puede validar horas
+PUT {{host}}/api/logbook/{{logEntryId}}/validate
+Authorization: Bearer {{token}}
+
+### [Empresa] Evaluación final (409 si aún no se completan las horas validadas)
+PUT {{host}}/api/internships/{{internshipId}}/evaluation
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "evaluation": "Practicante responsable, cumplió todas las actividades asignadas.",
+  "score": 92
+}

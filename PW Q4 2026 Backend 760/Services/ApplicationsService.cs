@@ -20,8 +20,8 @@ public class ApplicationsService
 {
     // Máximo de postulaciones activas permitidas por estudiante.
     public const int MaxActiveApplications = 5;
-    // Tamaño máximo por documento adjunto (5 MB).
-    private const long MaxFileBytes = 5 * 1024 * 1024;
+    // Tamaño máximo por documento adjunto: el del almacenamiento (900 KB, límite de Firestore por documento).
+    private const long MaxFileBytes = StorageService.MaxBytes;
 
     /// <summary>El enunciado pide currículum y carta; el escenario 2 solo exige el currículum. Cambiar a true para exigir ambos.</summary>
     public static readonly bool CoverLetterRequired = false;
@@ -527,7 +527,7 @@ public class ApplicationsService
         if (file.Length == 0)
             throw AppException.BadRequest($"El archivo de {label} está vacío.");
         if (file.Length > MaxFileBytes)
-            throw AppException.BadRequest($"El archivo de {label} no puede superar los {MaxFileBytes / 1024 / 1024} MB.");
+            throw AppException.BadRequest($"El archivo de {label} no puede superar los {MaxFileBytes / 1024} KB.");
 
         var ext = Path.GetExtension(file.FileName);
         if (string.IsNullOrEmpty(ext) || !AllowedFileTypes.ContainsKey(ext))

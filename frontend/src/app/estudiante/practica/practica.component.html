@@ -1,0 +1,73 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header">
+  <div><h1>Mi práctica</h1><p class="muted">{{ practica.puesto }} · {{ practica.empresa }}</p></div>
+  <span [class]="'badge ' + (practica.estado | badge)">{{ practica.estado }}</span>
+</div>
+<div class="alert alert-info" *ngIf="!internshipId">Aún no tienes una práctica en curso. Cuando aceptes una oferta aparecerá aquí.</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- Avance respecto al total requerido -->
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-4" style="margin-bottom:16px">
+  <div class="card stat"><div class="value">{{ practica.requeridas }}</div><div class="label">Horas requeridas</div></div>
+  <div class="card stat"><div class="value">{{ registradas }}</div><div class="label">Horas registradas</div></div>
+  <div class="card stat"><div class="value">{{ validadas }}</div><div class="label">Horas validadas</div></div>
+  <div class="card stat"><div class="value">{{ pendientes }}</div><div class="label">Pendientes de validar</div></div>
+</div>
+<div class="card" style="margin-bottom:16px">
+  <h3 style="margin-bottom:8px">Progreso validado: {{ porcentaje }}%</h3>
+  <div class="progress"><div class="bar" [style.width.%]="porcentaje"></div></div>
+</div>
+
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-2">
+  <!-- Formulario de bitacora -->
+  <form class="card" #f="ngForm" (ngSubmit)="agregar(f)" novalidate>
+    <h2 style="margin-bottom:12px">Registrar actividad</h2>
+    <!-- [LAYOUT: Grid] -->
+    <div class="form-row">
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="form-group">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" [(ngModel)]="nueva.fecha" #fechaCtrl="ngModel" required [class.input-invalid]="enviado && fechaCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && fechaCtrl.invalid">Selecciona la fecha.</span>
+      </div>
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="form-group">
+        <label for="horas">Horas</label>
+        <input id="horas" name="horas" type="number" min="1" max="12" [(ngModel)]="nueva.horas" #horasCtrl="ngModel" required [class.input-invalid]="enviado && horasCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && horasCtrl.invalid">Entre 1 y 12 horas.</span>
+      </div>
+    </div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="descripcion">Descripción de actividades</label>
+      <textarea id="descripcion" name="descripcion" [(ngModel)]="nueva.descripcion" #descCtrl="ngModel" required [class.input-invalid]="enviado && descCtrl.invalid"></textarea>
+      <span class="error-msg" *ngIf="enviado && descCtrl.invalid">Describe lo que realizaste.</span>
+    </div>
+    <button class="btn" type="submit" [disabled]="!internshipId">Registrar</button>
+  </form>
+
+  <!-- Constancia -->
+  <div class="card">
+    <h2 style="margin-bottom:8px">Constancia de finalización</h2>
+    <p class="muted" style="margin-bottom:14px">Disponible cuando la coordinación cierre tu práctica.</p>
+    <button class="btn" [disabled]="!puedeDescargar" (click)="descargar()">⬇️ Descargar constancia</button>
+  </div>
+</div>
+
+<!-- Historial de bitacora -->
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap" style="margin-top:16px">
+  <h2 style="margin-bottom:12px">Mi bitácora</h2>
+  <table>
+    <thead><tr><th>Fecha</th><th>Horas</th><th>Actividades</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of entradas">
+        <td>{{ e.fecha }}</td><td>{{ e.horas }}</td>
+        <td>{{ e.descripcion }}<br><span class="error-msg" *ngIf="e.comentario">Comentario de la empresa: {{ e.comentario }}</span></td>
+        <td><span [class]="'badge ' + (e.estado | badge)">{{ e.estado }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

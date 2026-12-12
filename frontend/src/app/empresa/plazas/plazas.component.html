@@ -1,0 +1,33 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header">
+  <div><h1>Mis plazas</h1><p class="muted">Estado de cada plaza y postulaciones recibidas</p></div>
+  <a routerLink="/empresa/nueva-plaza" class="btn">➕ Nueva plaza</a>
+</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-2">
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="card plaza-card" *ngFor="let p of plazas">
+    <!-- [LAYOUT: Flexbox] -->
+    <div style="display:flex;justify-content:space-between;gap:8px">
+      <h2>{{ p.puesto }}</h2>
+      <span [class]="'badge ' + (p.estado | badge)">{{ p.estado }}</span>
+    </div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="meta">
+      <span class="tag">{{ p.carrera }}</span><span class="tag">{{ p.modalidad }}</span><span class="tag">{{ p.duracion }}</span>
+    </div>
+    <p class="muted">{{ p.funciones }}</p>
+    <p><strong>Cupos:</strong> {{ p.ocupados }} / {{ p.cupos }} · <strong>Postulaciones:</strong> {{ p.postulaciones }}</p>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="actions">
+      <ng-container *ngIf="p.estado === 'Publicada'">
+        <a class="btn btn-outline btn-sm" *ngIf="puedeModificar(p); else sinEditar" routerLink="/empresa/nueva-plaza" [queryParams]="{ id: p.id }">Editar</a>
+        <ng-template #sinEditar><button class="btn btn-outline btn-sm" disabled>Editar</button></ng-template>
+      </ng-container>
+      <button class="btn btn-danger btn-sm" [disabled]="!puedeModificar(p) || p.estado === 'Cerrada'" (click)="cerrar(p)">Cerrar</button>
+    </div>
+    <span class="locked" *ngIf="!puedeModificar(p)">🔒 No se puede modificar: tiene practicantes en curso.</span>
+  </div>
+</div>

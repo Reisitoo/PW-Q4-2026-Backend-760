@@ -21,3 +21,7 @@ Thumbs.db
 *.user
 *.suo
 .vs/
+
+node_modules/
+.angular/
+dist/

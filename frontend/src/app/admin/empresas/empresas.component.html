@@ -1,0 +1,49 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Empresas</h1><p class="muted">Aprueba el registro antes de que puedan publicar plazas</p></div></div>
+
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <select [(ngModel)]="filtro">
+    <option value="">Todos los estados</option>
+    <option>Pendiente</option><option>Aprobada</option><option>Rechazada</option><option>Desactivada</option>
+  </select>
+</div>
+
+<!-- Edicion de empresa -->
+<div class="card" style="margin-bottom:16px" *ngIf="editando">
+  <h2 style="margin-bottom:12px">Editar empresa</h2>
+  <!-- [LAYOUT: Grid] -->
+  <div class="form-row">
+    <div class="form-group"><label>Nombre</label><input [(ngModel)]="editando.nombre"></div>
+    <div class="form-group"><label>Correo</label><input [(ngModel)]="editando.correo"></div>
+    <div class="form-group"><label>Teléfono</label><input [(ngModel)]="editando.telefono"></div>
+    <div class="form-group"><label>Dirección</label><input [(ngModel)]="editando.direccion"></div>
+  </div>
+  <div class="form-group"><label>Descripción</label><textarea [(ngModel)]="editando.descripcion"></textarea></div>
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="actions"><button class="btn btn-sm" (click)="guardar()">Guardar</button><button class="btn btn-outline btn-sm" (click)="editando = null">Cancelar</button></div>
+</div>
+
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Empresa</th><th>Dirección</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of filtradas">
+        <td><strong>{{ e.nombre }}</strong><br><span class="muted">{{ e.correo }} · {{ e.telefono }}</span></td>
+        <td>{{ e.direccion }}</td>
+        <td><span [class]="'badge ' + (e.estado | badge)">{{ e.estado }}</span></td>
+        <!-- [LAYOUT: Flexbox] -->
+        <td class="actions">
+          <button class="btn btn-ok btn-sm" *ngIf="e.estado === 'Pendiente'" (click)="aprobar(e)">Aprobar</button>
+          <button class="btn btn-danger btn-sm" *ngIf="e.estado === 'Pendiente'" (click)="rechazar(e)">Rechazar</button>
+          <button class="btn btn-outline btn-sm" (click)="editar(e)">Editar</button>
+          <button class="btn btn-danger btn-sm" *ngIf="e.estado !== 'Desactivada'" (click)="desactivar(e)">Desactivar</button>
+          <button class="btn btn-ok btn-sm" *ngIf="e.estado === 'Desactivada'" (click)="activar(e)">Activar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

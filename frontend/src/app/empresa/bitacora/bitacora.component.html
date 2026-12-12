@@ -1,0 +1,66 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Bitácora y horas</h1><p class="muted">Practicante: <strong>{{ practicante }}</strong></p></div></div>
+
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+<div class="alert alert-info" *ngIf="!practicas.length">No tienes practicantes en curso.</div>
+
+<!-- Seleccion de practicante -->
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar" *ngIf="practicas.length">
+  <select [ngModel]="practicaId" (ngModelChange)="cambiarPractica($event)">
+    <option *ngFor="let p of practicas" [value]="p.id">{{ p.studentName }} · {{ p.positionTitle }}</option>
+  </select>
+</div>
+
+<!-- Actividades registradas -->
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap" style="margin-bottom:16px">
+  <table>
+    <thead><tr><th>Fecha</th><th>Horas</th><th>Actividades</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of entradas">
+        <td>{{ e.fecha }}</td>
+        <td>{{ e.horas }}</td>
+        <td>{{ e.descripcion }}<br><span class="error-msg" *ngIf="e.comentario">Comentario: {{ e.comentario }}</span></td>
+        <td><span [class]="'badge ' + (e.estado | badge)">{{ e.estado }}</span></td>
+        <!-- [LAYOUT: Flexbox] -->
+        <td class="actions">
+          <ng-container *ngIf="e.estado === 'Pendiente'">
+            <button class="btn btn-ok btn-sm" (click)="validar(e)">Validar</button>
+            <button class="btn btn-danger btn-sm" (click)="abrirRechazo(e)">Rechazar</button>
+          </ng-container>
+          <span class="locked" *ngIf="e.estado === 'Validada'">🔒 Inmutable</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Rechazo con comentario obligatorio -->
+<div class="card" style="margin-bottom:16px" *ngIf="rechazando">
+  <h2>Rechazar horas del {{ rechazando.fecha }}</h2>
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="form-group" style="margin-top:10px">
+    <label>Comentario (obligatorio)</label>
+    <textarea [(ngModel)]="comentario" name="comentario"></textarea>
+  </div>
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="actions">
+    <button class="btn btn-danger btn-sm" [disabled]="!comentario.trim()" (click)="confirmarRechazo()">Confirmar rechazo</button>
+    <button class="btn btn-outline btn-sm" (click)="rechazando = null">Cancelar</button>
+  </div>
+</div>
+
+<!-- Evaluacion final -->
+<div class="card">
+  <h2 style="margin-bottom:12px">Evaluación final del practicante</h2>
+  <div class="alert alert-ok" *ngIf="evaluacionGuardada">Evaluación registrada. La coordinación podrá cerrar la práctica.</div>
+  <!-- [LAYOUT: Grid] -->
+  <div class="form-row">
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group"><label>Calificación (0 a 100)</label><input type="number" min="0" max="100" [(ngModel)]="evaluacion.nota" name="nota"></div>
+  </div>
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="form-group"><label>Comentarios generales</label><textarea [(ngModel)]="evaluacion.comentario" name="evalcom"></textarea></div>
+  <button class="btn" (click)="guardarEvaluacion()" [disabled]="evaluacionGuardada || evaluacion.nota === null || evaluacion.comentario.trim().length < 10">Registrar evaluación</button>
+</div>

@@ -1,0 +1,28 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Mis postulaciones</h1><p class="muted">Seguimiento del estado de cada postulación</p></div></div>
+
+<div class="alert alert-ok" *ngIf="mensaje">{{ mensaje }} <a routerLink="/estudiante/practica">Ir a mi práctica</a></div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Plaza</th><th>Empresa</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of mias">
+        <td><strong>{{ p.puesto }}</strong></td>
+        <td>{{ p.empresa }}</td>
+        <td>{{ p.fecha }}</td>
+        <td><span [class]="'badge ' + (p.estado | badge)">{{ p.estado }}</span></td>
+        <!-- [LAYOUT: Flexbox] -->
+        <td class="actions">
+          <!-- Solo aparece cuando la empresa envio una oferta -->
+          <ng-container *ngIf="p.estado === 'Seleccionada'">
+            <button class="btn btn-ok btn-sm" (click)="aceptar(p)">Aceptar oferta</button>
+            <button class="btn btn-danger btn-sm" (click)="rechazar(p)">Rechazar</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

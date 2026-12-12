@@ -1,0 +1,40 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Plazas</h1><p class="muted">Revisa y publica las plazas registradas por las empresas</p></div></div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-3" style="margin-bottom:16px">
+  <div class="card stat"><div class="value">{{ abiertas }}</div><div class="label">Plazas abiertas</div></div>
+  <div class="card stat"><div class="value">{{ ocupadas }}</div><div class="label">Plazas ocupadas</div></div>
+  <div class="card stat"><div class="value">{{ sinPostulantes }}</div><div class="label">Sin postulantes</div></div>
+</div>
+
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <select [(ngModel)]="filtro">
+    <option value="">Todos los estados</option>
+    <option>En revisión</option><option>Publicada</option><option>Suspendida</option><option>Cerrada</option>
+  </select>
+</div>
+
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Plaza</th><th>Carrera</th><th>Cupos</th><th>Postulaciones</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of filtradas">
+        <td><strong>{{ p.puesto }}</strong><br><span class="muted">{{ p.empresa }} · {{ p.modalidad }}</span></td>
+        <td>{{ p.carrera }}</td>
+        <td>{{ p.ocupados }} / {{ p.cupos }}</td>
+        <td>{{ p.postulaciones }}</td>
+        <td><span [class]="'badge ' + (p.estado | badge)">{{ p.estado }}</span></td>
+        <!-- [LAYOUT: Flexbox] -->
+        <td class="actions">
+          <button class="btn btn-ok btn-sm" *ngIf="p.estado === 'En revisión' || p.estado === 'Suspendida'" (click)="publicar(p)">Publicar</button>
+          <button class="btn btn-outline btn-sm" *ngIf="p.estado === 'Publicada'" (click)="suspender(p)">Suspender</button>
+          <button class="btn btn-danger btn-sm" *ngIf="p.estado !== 'Cerrada'" (click)="cerrar(p)">Cerrar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

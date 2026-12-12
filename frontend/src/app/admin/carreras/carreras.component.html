@@ -1,0 +1,29 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Horas requeridas por carrera</h1><p class="muted">Define el total de horas que debe completar cada practicante</p></div></div>
+
+<div class="alert alert-ok" *ngIf="guardado">Horas actualizadas correctamente.</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<div class="card">
+  <!-- [LAYOUT: Table] -->
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Carrera</th><th style="width:200px">Horas requeridas</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let c of carreras">
+          <td>{{ c.carrera }}</td>
+          <td><input type="number" min="1" [(ngModel)]="c.horas" [name]="c.carrera"></td>
+        </tr>
+        <!-- Fila para agregar una carrera nueva -->
+        <tr>
+          <td><input placeholder="Nueva carrera" [(ngModel)]="nueva.carrera" name="nuevaCarrera"></td>
+          <td>
+            <input type="number" min="1" placeholder="Horas" [(ngModel)]="nueva.horas" name="nuevaHoras" (keyup.enter)="agregar()">
+            <button class="btn btn-outline btn-sm" type="button" (click)="agregar()">Agregar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:16px"><button class="btn" (click)="guardar()">Guardar cambios</button></div>
+</div>

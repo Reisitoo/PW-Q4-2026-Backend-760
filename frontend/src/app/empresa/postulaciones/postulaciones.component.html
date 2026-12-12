@@ -1,0 +1,68 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Postulaciones</h1><p class="muted">Revisa candidatos, cambia su estado y envía ofertas</p></div></div>
+
+<div class="alert alert-ok" *ngIf="mensaje">{{ mensaje }}</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- Seleccion de plaza -->
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <select [ngModel]="plazaId" (ngModelChange)="cambiarPlaza($event)">
+    <option *ngFor="let p of plazas" [value]="p.id">{{ p.puesto }}</option>
+  </select>
+</div>
+
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-2">
+  <!-- [LAYOUT: Table] -->
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>Candidato</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let c of lista">
+          <td><strong>{{ c.estudiante }}</strong><br><span class="muted">{{ c.cuenta }} · {{ c.fecha }}</span></td>
+          <td>
+            <select *ngIf="editable(c); else soloEstado" (change)="elegirEstado(c, $event)">
+              <option value="Enviada" disabled [selected]="c.estado === 'Enviada'">Enviada</option>
+              <option *ngFor="let e of estados" [value]="e" [selected]="c.estado === e">{{ e }}</option>
+            </select>
+            <ng-template #soloEstado><span [class]="'badge ' + (c.estado | badge)">{{ c.estado }}</span></ng-template>
+          </td>
+          <!-- [LAYOUT: Flexbox] -->
+          <td class="actions">
+            <button class="btn btn-outline btn-sm" (click)="verPerfil(c)">Ver perfil</button>
+            <button class="btn btn-ok btn-sm" *ngIf="editable(c)" (click)="enviarOferta(c)">Enviar oferta</button>
+            <span class="badge badge-ok" *ngIf="c.oferta">Oferta enviada</span>
+          </td>
+        </tr>
+        <tr *ngIf="lista.length === 0"><td colspan="3" class="muted">Esta plaza aún no tiene postulaciones.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Perfil y documentos del candidato -->
+  <div class="card" *ngIf="detalle; else sinDetalle">
+    <h2>{{ detalle.estudiante }}</h2>
+    <p class="muted">{{ detalle.carrera }} · Cuenta {{ detalle.cuenta }}</p>
+    <p style="margin:12px 0"><span [class]="'badge ' + (detalle.estado | badge)">{{ detalle.estado }}</span></p>
+    <h3>Documentos adjuntos</h3>
+    <ul style="margin:8px 0 0 18px">
+      <li *ngIf="detalle.hasResume"><a href="javascript:void(0)" (click)="descargar(detalle, 'resume')">📄 Currículum</a></li>
+      <li *ngIf="detalle.hasCoverLetter"><a href="javascript:void(0)" (click)="descargar(detalle, 'cover-letter')">📄 Carta de presentación</a></li>
+    </ul>
+  </div>
+  <ng-template #sinDetalle>
+    <div class="card"><p class="muted">Selecciona "Ver perfil" para revisar los documentos del candidato.</p></div>
+  </ng-template>
+</div>
+<!-- Ventana de confirmacion para rechazar un candidato -->
+<div class="modal-fondo" *ngIf="porRechazar" (click)="cancelarRechazo()">
+  <div class="modal card" (click)="$event.stopPropagation()">
+    <h2>Rechazar candidato</h2>
+    <p>¿Seguro que quieres rechazar a <strong>{{ porRechazar.estudiante }}</strong>? Esta acción no se puede deshacer.</p>
+    <div class="actions" style="display: flex; justify-content:space-around;">
+      <button class="btn btn-outline" (click)="cancelarRechazo()">Cancelar</button>
+      <button class="btn btn-danger" (click)="confirmarRechazo()">Confirmar</button>
+    </div>
+  </div>
+</div>

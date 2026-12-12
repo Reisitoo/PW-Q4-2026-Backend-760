@@ -1,0 +1,57 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Buscar plazas</h1><p class="muted">Plazas abiertas para tu carrera</p></div></div>
+
+<div class="alert alert-err" *ngIf="!habilitado">Aún no has sido habilitado por la coordinación, por lo que no puedes postular.</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- Filtros -->
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <select [(ngModel)]="fModalidad">
+    <option value="">Cualquier modalidad</option>
+    <option>Presencial</option><option>Remota</option><option>Híbrida</option>
+  </select>
+  <input placeholder="Ubicación" [(ngModel)]="fUbicacion">
+</div>
+
+<!-- Formulario de postulacion -->
+<div class="card" style="margin-bottom:16px" *ngIf="plazaActiva">
+  <h2>Postular a: {{ plazaActiva.puesto }}</h2>
+  <p class="muted" style="margin-bottom:12px">{{ plazaActiva.empresa }}</p>
+  <div class="alert alert-err" *ngIf="mensaje">{{ mensaje }}</div>
+  <!-- [LAYOUT: Grid] -->
+  <div class="form-row">
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group"><label>Currículum (PDF)</label><input type="file" accept=".pdf" (change)="archivo($event, 'cv')"></div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group"><label>Carta de presentación (PDF)</label><input type="file" accept=".pdf" (change)="archivo($event, 'carta')"></div>
+  </div>
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="actions">
+    <button class="btn" (click)="enviar()" [disabled]="enviando">Enviar postulación</button>
+    <button class="btn btn-outline" (click)="plazaActiva = null">Cancelar</button>
+  </div>
+</div>
+
+<!-- Lista de plazas -->
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-2">
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="card plaza-card" *ngFor="let p of filtradas">
+    <h2>{{ p.puesto }}</h2>
+    <p class="muted">{{ p.empresa }} · {{ p.ubicacion }}</p>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="meta"><span class="tag">{{ p.carrera }}</span><span class="tag">{{ p.modalidad }}</span><span class="tag">{{ p.duracion }}</span></div>
+    <p>{{ p.funciones }}</p>
+    <p class="muted">🕒 {{ p.horario }} · Cupos disponibles: {{ p.cupos - p.ocupados }}</p>
+
+    <!-- Si ya postulo, se bloquea y se muestra el estado de la postulacion -->
+    <div *ngIf="postuladas[p.id]; else botonPostular" class="alert alert-info" style="margin:0">
+      Ya postulaste a esta plaza. Estado: <span [class]="'badge ' + (postuladas[p.id] | badge)">{{ postuladas[p.id] }}</span>
+    </div>
+    <ng-template #botonPostular>
+      <button class="btn" [disabled]="!habilitado" (click)="abrir(p)">Postular</button>
+    </ng-template>
+  </div>
+  <div class="card" *ngIf="filtradas.length === 0"><p class="muted">No hay plazas con esos filtros.</p></div>
+</div>

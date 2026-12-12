@@ -1,0 +1,66 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header">
+  <div><h1>Dashboard</h1><p class="muted">Colocación de estudiantes y oferta de plazas</p></div>
+</div>
+
+<!-- Filtros -->
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <select [(ngModel)]="filtro.carrera" (ngModelChange)="cargar()">
+    <option value="">Todas las carreras</option>
+    <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+  </select>
+  <select [(ngModel)]="filtro.empresa" (ngModelChange)="cargar()">
+    <option value="">Todas las empresas</option>
+    <option *ngFor="let e of empresas" [value]="e.id">{{ e.name }}</option>
+  </select>
+  <select [(ngModel)]="filtro.periodo" (ngModelChange)="cargar()">
+    <option value="semana">Esta semana</option>
+    <option value="mes">Este mes</option>
+    <option value="trimestre">Este trimestre</option>
+  </select>
+</div>
+
+<p class="error-msg" *ngIf="error">{{ error }}</p>
+<p class="muted" *ngIf="cargando">Cargando datos...</p>
+
+<!-- Tarjetas con totales -->
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-3" style="margin-bottom:16px">
+  <div class="card stat" *ngFor="let r of resumen">
+    <div class="value">{{ r.valor }}</div>
+    <div class="label">{{ r.label }}</div>
+  </div>
+</div>
+
+<!-- Graficas -->
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-2" style="margin-bottom:16px">
+  <div class="card"><h2>Plazas por carrera</h2>
+    <app-chart type="bar" [labels]="etiquetasCarrera" [datasets]="plazasPorCarrera"></app-chart>
+  </div>
+  <div class="card"><h2>Estudiantes por estado</h2>
+    <app-chart type="doughnut" [labels]="etiquetasEstado" [datasets]="estadoEstudiantes"></app-chart>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:16px"><h2>Tendencia semanal</h2>
+  <app-chart type="line" [labels]="semanas" [datasets]="tendencia"></app-chart>
+</div>
+
+<!-- Tabla de colocacion -->
+<div class="card">
+  <h2 style="margin-bottom:12px">Colocación por carrera</h2>
+  <!-- [LAYOUT: Table] -->
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Carrera</th><th>Plazas</th><th>Colocados</th><th>Tasa de colocación</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let t of tabla">
+          <td>{{ t.carrera }}</td><td>{{ t.plazas }}</td><td>{{ t.colocados }}</td>
+          <td><div class="progress"><div class="bar" [style.width.%]="t.tasa"></div></div> <span class="muted">{{ t.tasa }}%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

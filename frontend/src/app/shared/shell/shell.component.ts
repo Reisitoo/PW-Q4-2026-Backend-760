@@ -9,23 +9,23 @@ type Rol = 'admin' | 'empresa' | 'estudiante';
 // [ROLES] Opciones del menu de cada rol
 const MENUS: Record<Rol, { ruta: string; texto: string; icono: string }[]> = {
   admin: [
-    { ruta: '/admin/dashboard', texto: 'Dashboard', icono: '📊' },
-    { ruta: '/admin/empresas', texto: 'Empresas', icono: '🏢' },
-    { ruta: '/admin/estudiantes', texto: 'Estudiantes', icono: '🎓' },
-    { ruta: '/admin/plazas', texto: 'Plazas', icono: '📌' },
-    { ruta: '/admin/carreras', texto: 'Horas por carrera', icono: '⏱️' },
-    { ruta: '/admin/practicas', texto: 'Prácticas', icono: '🎯' }
+    { ruta: '/admin/dashboard', texto: 'Dashboard', icono: '' },
+    { ruta: '/admin/empresas', texto: 'Empresas', icono: '' },
+    { ruta: '/admin/estudiantes', texto: 'Estudiantes', icono: '' },
+    { ruta: '/admin/plazas', texto: 'Plazas', icono: '' },
+    { ruta: '/admin/carreras', texto: 'Horas por carrera', icono: ' ' },
+    { ruta: '/admin/practicas', texto: 'Prácticas', icono: '' }
   ],
   empresa: [
-    { ruta: '/empresa/plazas', texto: 'Mis plazas', icono: '📌' },
-    { ruta: '/empresa/nueva-plaza', texto: 'Nueva plaza', icono: '➕' },
-    { ruta: '/empresa/postulaciones', texto: 'Postulaciones', icono: '📥' },
-    { ruta: '/empresa/bitacora', texto: 'Bitácora y horas', icono: '📝' }
+    { ruta: '/empresa/plazas', texto: 'Mis plazas', icono: '' },
+    { ruta: '/empresa/nueva-plaza', texto: 'Nueva plaza', icono: '' },
+    { ruta: '/empresa/postulaciones', texto: 'Postulaciones', icono: '' },
+    { ruta: '/empresa/bitacora', texto: 'Bitácora y horas', icono: '' }
   ],
   estudiante: [
-    { ruta: '/estudiante/buscar', texto: 'Buscar plazas', icono: '🔎' },
-    { ruta: '/estudiante/postulaciones', texto: 'Mis postulaciones', icono: '📄' },
-    { ruta: '/estudiante/practica', texto: 'Mi práctica', icono: '⏳' }
+    { ruta: '/estudiante/buscar', texto: 'Buscar plazas', icono: '' },
+    { ruta: '/estudiante/postulaciones', texto: 'Mis postulaciones', icono: '' },
+    { ruta: '/estudiante/practica', texto: 'Mi práctica', icono: '' }
   ]
 };
 const NOMBRES: Record<Rol, string> = { admin: 'Administrador', empresa: 'Empresa', estudiante: 'Estudiante' };

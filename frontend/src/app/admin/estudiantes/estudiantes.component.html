@@ -1,0 +1,33 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Estudiantes</h1><p class="muted">Habilita a los estudiantes aptos para realizar la práctica</p></div></div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <input placeholder="Buscar por nombre o número de cuenta" [(ngModel)]="busqueda">
+  <select [(ngModel)]="fCarrera">
+    <option value="">Todas las carreras</option>
+    <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+  </select>
+</div>
+
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Estudiante</th><th>Cuenta</th><th>Carrera</th><th>Habilitación</th><th>Colocación</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of filtrados">
+        <td><strong>{{ e.nombre }}</strong></td>
+        <td>{{ e.cuenta }}</td>
+        <td>{{ e.carrera }}</td>
+        <td><span [class]="'badge ' + ((e.habilitado ? 'Habilitado' : 'No habilitado') | badge)">{{ e.habilitado ? 'Habilitado' : 'No habilitado' }}</span></td>
+        <td><span [class]="'badge ' + (e.estado | badge)">{{ e.estado }}</span></td>
+        <td>
+          <button class="btn btn-sm" [class.btn-danger]="e.habilitado" [class.btn-ok]="!e.habilitado" (click)="alternar(e)">
+            {{ e.habilitado ? 'Desactivar' : 'Habilitar' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

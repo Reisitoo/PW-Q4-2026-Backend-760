@@ -1,0 +1,84 @@
+<!-- Barra de navegacion -->
+<!-- [LAYOUT: position] -->
+<header class="landing-nav">
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="container nav-inner">
+    <img src="assets/logo.jpeg" alt="SIGEP" class="logo-nav">
+    <!-- [LAYOUT: Flexbox] -->
+    <nav class="nav-links">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#roles">Para quién</a>
+      <a routerLink="/login" class="btn btn-outline btn-sm">Iniciar sesión</a>
+      <a routerLink="/registro" class="btn btn-outline btn-sm">Registrarse</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Mensaje principal -->
+<!-- [LAYOUT: position] -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="assets/fondo.mp4" type="video/mp4">
+  </video>
+  <div class="container">
+    <h1>Encuentra y gestiona tu práctica profesional en un solo lugar</h1>
+    <p>SIGEPP conecta a estudiantes, empresas y coordinación: publicación de plazas, postulación, selección, seguimiento de horas y cierre de la práctica.</p>
+    <a routerLink="/registro" class="btn">Crear mi cuenta</a>
+    <a routerLink="/login" class="btn btn-outline">Ya tengo cuenta</a>
+  </div>
+</section>
+
+<!-- [COMO FUNCIONA] Pasos del proceso -->
+<section class="section" id="como-funciona">
+  <div class="container">
+    <h2>¿Cómo funciona?</h2>
+    <p class="sub">Todo el proceso de la práctica, de principio a fin</p>
+    <!-- [LAYOUT: Grid] -->
+    <div class="grid grid-4">
+      <div class="paso-card">
+        <h3 class="paso-titulo">Publica o busca</h3>
+        <p class="paso-texto">Las empresas publican plazas y los estudiantes buscan según su carrera.</p>
+      </div>
+      <div class="paso-card">
+        <h3 class="paso-titulo">Postula y selecciona</h3>
+        <p class="paso-texto">El estudiante postula con su currículum y la empresa elige al practicante.</p>
+      </div>
+      <div class="paso-card">
+        <h3 class="paso-titulo">Registra tus horas</h3>
+        <p class="paso-texto">La bitácora de actividades es validada por la empresa.</p>
+      </div>
+      <div class="paso-card">
+        <h3 class="paso-titulo">Cierra y certifica</h3>
+        <p class="paso-texto">La coordinación cierra la práctica y se emite la constancia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [ROLES] Perfiles del sistema -->
+<section class="section" id="roles" style="background:#fff">
+  <div class="container">
+    <h2 class="titulo-borde titulo-centrado">Un sistema, tres perfiles</h2>
+    <p class="sub">Cada usuario ve solo lo que necesita</p>
+    <!-- [LAYOUT: Grid] -->
+    <div class="grid grid-3 grid-perfiles">
+      @for (p of perfiles; track p.id) {
+        <div class="perfil-card" [class.abierto]="abierto === p.id"
+             tabindex="0" role="button" [attr.aria-expanded]="abierto === p.id"
+             (click)="alternar(p.id)" (keydown.enter)="alternar(p.id)">
+          <!-- [LAYOUT: Grid] -->
+          <div class="perfil-icono">
+            @if (p.img) { <img [src]="p.img" [alt]="p.titulo"> } @else { <span>{{ p.emoji }}</span> }
+          </div>
+          <h3>{{ p.titulo }}</h3>
+          <span class="ver-mas">{{ abierto === p.id ? 'Ver menos' : 'Ver más' }}</span>
+          @if (abierto === p.id) {
+            <p class="perfil-info">{{ p.info }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<footer class="footer">SIGEPP · Programación Web (CCC205) · Q4 2026</footer>

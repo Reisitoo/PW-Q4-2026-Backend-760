@@ -1,0 +1,80 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>{{ editId ? 'Editar plaza' : 'Nueva plaza' }}</h1><p class="muted">Se enviará a la coordinación para su revisión y publicación</p></div></div>
+
+<div class="alert alert-ok" *ngIf="exito">{{ editId ? 'Cambios guardados.' : 'Plaza enviada a revisión.' }} Redirigiendo a tus plazas...</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<form class="card" #f="ngForm" (ngSubmit)="enviar(f)" novalidate>
+  <!-- [LAYOUT: Grid] -->
+  <div class="form-row">
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="puesto">Puesto</label>
+      <input id="puesto" name="puesto" [(ngModel)]="plaza.puesto" #puestoCtrl="ngModel" required [class.input-invalid]="enviado && puestoCtrl.invalid">
+      <span class="error-msg" *ngIf="enviado && puestoCtrl.invalid">Campo obligatorio.</span>
+    </div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="carrera">Carrera requerida</label>
+      <select id="carrera" name="carrera" [(ngModel)]="plaza.carrera" #carreraCtrl="ngModel" required [class.input-invalid]="enviado && carreraCtrl.invalid">
+        <option value="">Selecciona...</option>
+        <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+      </select>
+      <span class="error-msg" *ngIf="enviado && carreraCtrl.invalid">Selecciona una carrera.</span>
+    </div>
+  </div>
+
+  <!-- [LAYOUT: Grid] -->
+  <div class="form-row">
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="cupos">Cantidad de cupos</label>
+      <input id="cupos" name="cupos" type="number" min="1" [(ngModel)]="plaza.cupos" #cuposCtrl="ngModel" required [class.input-invalid]="enviado && cuposCtrl.invalid">
+      <span class="error-msg" *ngIf="enviado && cuposCtrl.invalid">Mínimo 1 cupo.</span>
+    </div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="modalidad">Modalidad</label>
+      <select id="modalidad" name="modalidad" [(ngModel)]="plaza.modalidad" #modCtrl="ngModel" required [class.input-invalid]="enviado && modCtrl.invalid">
+        <option value="">Selecciona...</option>
+        <option>Presencial</option><option>Remota</option><option>Híbrida</option>
+      </select>
+      <span class="error-msg" *ngIf="enviado && modCtrl.invalid">Selecciona la modalidad.</span>
+    </div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="ubicacion">Ubicación</label>
+      <input id="ubicacion" name="ubicacion" [(ngModel)]="plaza.ubicacion" #ubiCtrl="ngModel" required [class.input-invalid]="enviado && ubiCtrl.invalid">
+      <span class="error-msg" *ngIf="enviado && ubiCtrl.invalid">Campo obligatorio.</span>
+    </div>
+  </div>
+
+  <!-- [LAYOUT: Grid] -->
+  <div class="form-row">
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="horario">Horario</label>
+      <input id="horario" name="horario" [(ngModel)]="plaza.horario" #horCtrl="ngModel" required [class.input-invalid]="enviado && horCtrl.invalid">
+      <span class="error-msg" *ngIf="enviado && horCtrl.invalid">Campo obligatorio.</span>
+    </div>
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="form-group">
+      <label for="duracion">Duración</label>
+      <input id="duracion" name="duracion" [(ngModel)]="plaza.duracion" #durCtrl="ngModel" required placeholder="Ej: 480 horas" [class.input-invalid]="enviado && durCtrl.invalid">
+      <span class="error-msg" *ngIf="enviado && durCtrl.invalid">Campo obligatorio.</span>
+    </div>
+  </div>
+
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="form-group">
+    <label for="funciones">Funciones del practicante</label>
+    <textarea id="funciones" name="funciones" [(ngModel)]="plaza.funciones" #funCtrl="ngModel" required [class.input-invalid]="enviado && funCtrl.invalid"></textarea>
+    <span class="error-msg" *ngIf="enviado && funCtrl.invalid">Describe las funciones.</span>
+  </div>
+
+  <!-- [LAYOUT: Flexbox] -->
+  <div class="actions">
+    <button class="btn" type="submit" [disabled]="exito || cargando">{{ editId ? 'Guardar cambios' : 'Enviar a revisión' }}</button>
+    <a routerLink="/empresa/plazas" class="btn btn-outline">Cancelar</a>
+  </div>
+</form>

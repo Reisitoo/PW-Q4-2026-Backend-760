@@ -1,0 +1,44 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="page-header"><div><h1>Prácticas</h1><p class="muted">Revisa el expediente y cierra las prácticas evaluadas para emitir la constancia</p></div></div>
+<div class="alert alert-ok" *ngIf="mensaje">{{ mensaje }}</div>
+<div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+<!-- [LAYOUT: Grid] -->
+<div class="grid grid-3" style="margin-bottom:16px">
+  <div class="card stat"><div class="value">{{ enCurso }}</div><div class="label">En curso</div></div>
+  <div class="card stat"><div class="value">{{ porCerrar }}</div><div class="label">Evaluadas, por cerrar</div></div>
+  <div class="card stat"><div class="value">{{ finalizadas }}</div><div class="label">Finalizadas</div></div>
+</div>
+
+<!-- [LAYOUT: Flexbox] -->
+<div class="toolbar">
+  <select [(ngModel)]="filtro">
+    <option value="">Todos los estados</option>
+    <option>En curso</option><option>Finalizada</option>
+  </select>
+</div>
+
+<!-- [LAYOUT: Table] -->
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Practicante</th><th>Plaza</th><th>Horas requeridas</th><th>Evaluación</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of filtradas">
+        <td><strong>{{ p.estudiante }}</strong><br><span class="muted">{{ p.carrera }}</span></td>
+        <td>{{ p.puesto }}<br><span class="muted">{{ p.empresa }}</span></td>
+        <td>{{ p.requeridas }}</td>
+        <td>
+          <span *ngIf="p.evaluada; else sinEvaluar">{{ p.nota }} / 100</span>
+          <ng-template #sinEvaluar><span class="muted">Pendiente</span></ng-template>
+        </td>
+        <td><span [class]="'badge ' + (p.estado | badge)">{{ p.estado }}</span></td>
+        <!-- [LAYOUT: Flexbox] -->
+        <td class="actions">
+          <button class="btn btn-ok btn-sm" *ngIf="p.estado === 'En curso'" [disabled]="!p.evaluada || p.cerrando" (click)="cerrar(p)">Cerrar práctica</button>
+          <span class="badge badge-ok" *ngIf="p.constancia">Constancia emitida</span>
+        </td>
+      </tr>
+      <tr *ngIf="filtradas.length === 0"><td colspan="6" class="muted">No hay prácticas para mostrar.</td></tr>
+    </tbody>
+  </table>
+</div>

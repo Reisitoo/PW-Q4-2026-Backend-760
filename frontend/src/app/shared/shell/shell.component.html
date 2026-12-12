@@ -1,0 +1,57 @@
+<!-- [LAYOUT: Flexbox] -->
+<div class="shell" [class.rol-admin]="rol === 'admin'">
+
+  <!-- [ROLES] Menu lateral segun el rol -->
+  <!-- [LAYOUT: position] -->
+  <aside class="sidebar" [class.open]="menuAbierto">
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="brand" style="display:flex;align-items:center;gap:10px">
+      <img src="assets/sombrero.png" alt="SIGEPP" style="height:32px;width:auto;display:block"> SIGEPP
+    </div>
+    <p class="role-tag">{{ rolTexto }}</p>
+    <!-- [LAYOUT: Flexbox] -->
+    <nav>
+      <a *ngFor="let item of menu" [routerLink]="item.ruta" routerLinkActive="active" (click)="menuAbierto = false">
+        <span>{{ item.icono }}</span> {{ item.texto }}
+      </a>
+    </nav>
+    <a href="javascript:void(0)" class="logout" (click)="cerrarSesion()">⏻ Cerrar sesión</a>
+  </aside>
+
+  <div class="main">
+    <!-- Barra superior -->
+    <!-- [LAYOUT: Flexbox] [LAYOUT: position] -->
+    <header class="topbar">
+      <button class="icon-btn menu-btn" (click)="menuAbierto = !menuAbierto">☰</button>
+      <h3>Panel de {{ rolTexto }}</h3>
+
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="topbar-right">
+        <!-- [ROLES] Notificaciones solo para el estudiante -->
+        <!-- [LAYOUT: position] -->
+        <div class="notif" *ngIf="rol === 'estudiante'">
+          <button class="icon-btn" (click)="alternarNotif()">
+            <img src="assets/notificaciones.png" alt="Notificaciones" style="height:22px;width:auto;display:block">
+            <span class="dot" *ngIf="sinLeer > 0">{{ sinLeer }}</span>
+          </button>
+          <div class="notif-panel card" *ngIf="notifAbierto">
+            <h3>Notificaciones</h3>
+            <p class="muted" *ngIf="!notificaciones.length">No tienes notificaciones.</p>
+            <button class="btn btn-outline btn-sm" *ngIf="sinLeer > 0" (click)="marcarLeidas()">Marcar todas como leídas</button>
+            <div class="notif-item" *ngFor="let n of notificaciones" [class.unread]="!n.leida">
+              <p>{{ n.texto }}</p>
+              <span class="muted">{{ n.fecha }}</span>
+            </div>
+          </div>
+        </div>
+        <!-- [LAYOUT: Grid] -->
+        <div class="avatar" [title]="nombre">{{ inicial }}</div>
+      </div>
+    </header>
+
+    <!-- Contenido de la pantalla activa -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

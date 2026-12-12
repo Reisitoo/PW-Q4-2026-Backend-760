@@ -1,0 +1,22 @@
+<!-- [LAYOUT: Grid] -->
+<div class="auth-page">
+  <div class="card auth-card">
+    <a routerLink="/login" class="link-back">← Volver a iniciar sesión</a>
+    <h1>Recuperar contraseña</h1>
+    <span class="muted">Te enviaremos un enlace para restablecerla</span>
+
+    <div class="alert alert-ok" *ngIf="exito">Si el correo existe, recibirás un enlace de recuperación en unos minutos.</div>
+    <div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+    <form #f="ngForm" (ngSubmit)="enviar(f)" novalidate *ngIf="!exito">
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" [(ngModel)]="correo" #correoCtrl="ngModel" required email
+               [class.input-invalid]="enviado && correoCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && correoCtrl.invalid">Ingresa un correo válido.</span>
+      </div>
+      <button class="btn btn-block" type="submit" [disabled]="cargando">Enviar enlace</button>
+    </form>
+  </div>
+</div>

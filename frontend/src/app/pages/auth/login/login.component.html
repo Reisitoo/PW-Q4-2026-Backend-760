@@ -1,0 +1,38 @@
+<!-- [LAYOUT: Grid] -->
+<div class="auth-page">
+  <div class="card auth-card">
+    <a routerLink="/" class="link-back">← Volver al inicio</a>
+    <h1>Iniciar sesión</h1>
+    <span class="muted">Accede a tu panel de SIGEPP</span>
+
+    <form #f="ngForm" (ngSubmit)="ingresar(f)" novalidate>
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" [(ngModel)]="correo" #correoCtrl="ngModel"
+               required email placeholder="correo@unitec.edu"
+               [class.input-invalid]="enviado && correoCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && correoCtrl.invalid">Ingresa un correo válido.</span>
+      </div>
+
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="form-group">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" [(ngModel)]="clave" #claveCtrl="ngModel"
+               required minlength="6" placeholder="Mínimo 6 caracteres"
+               [class.input-invalid]="enviado && claveCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && claveCtrl.invalid">La contraseña debe tener al menos 6 caracteres.</span>
+      </div>
+
+      <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+      <button class="btn btn-block" type="submit" [disabled]="cargando">{{ cargando ? 'Ingresando...' : 'Entrar' }}</button>
+    </form>
+
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="auth-links">
+      <a routerLink="/recuperar">¿Olvidaste tu contraseña?</a>
+      <a routerLink="/registro">Crear cuenta</a>
+    </div>
+  </div>
+</div>

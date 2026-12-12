@@ -1,0 +1,284 @@
+/* [COMO FUNCIONA] Aqui se define el aspecto de todo el sistema. Cada seccion agrupa un tipo de elemento */
+
+/* ========== 1. VARIABLES (colores y medidas en un solo lugar) ========== */
+:root {
+  --primary: #8E3B46; --primary-dark: #142F4F; --accent: #B08D57;
+  --bg: #F5F2EA; --card: #ffffff; --text: #1B2430; --muted: #5C6675; --border: #DAD3C3;
+  --ok: #16a34a; --warn: #d97706; --err: #dc2626; --info: #0284c7;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15,23,42,.08), 0 4px 12px rgba(15,23,42,.05);
+}
+
+/* ========== 2. RESET Y BASE ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+a { color: var(--primary); text-decoration: none; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+/* Ancho maximo del contenido */
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* ========== 3. BOTONES ========== */
+/* Boton base */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border: 0; border-radius: 8px;
+  font: inherit; font-weight: 600; cursor: pointer; background: var(--primary); color: #fff; transition: .15s; }
+.btn:hover { background: var(--primary-dark); color: #fff; }
+/* Variantes del boton */
+.btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+.btn-outline:hover { background: #eff6ff; color: var(--primary); }
+.btn-ok { background: var(--ok); } .btn-ok:hover { background: #15803d; }
+.btn-danger { background: var(--err); } .btn-danger:hover { background: #b91c1c; }
+.btn-sm { padding: 5px 10px; font-size: .82rem; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ========== 4. FORMULARIOS ========== */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+label { font-size: .88rem; font-weight: 600; }
+input, select, textarea { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+textarea { min-height: 90px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.error-msg { color: var(--err); font-size: .82rem; }
+/* Mensajes de aviso */
+.alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; font-size: .92rem; }
+.alert-ok { background: #dcfce7; color: #166534; }
+.alert-err { background: #fee2e2; color: #991b1b; }
+.alert-info { background: #e0f2fe; color: #075985; }
+
+/* ========== 5. TARJETAS, GRILLAS Y ENCABEZADOS ========== */
+/* Tarjeta blanca */
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.stack > * + * { margin-top: 16px; }
+/* Tarjetas de numeros */
+.stat .value { font-size: 1.9rem; font-weight: 700; color: var(--primary); }
+.stat .label { color: var(--muted); font-size: .85rem; }
+.page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.page-header > div:only-child { width: 100%; text-align: center; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar input, .toolbar select { width: auto; min-width: 170px; }
+/* Alto de las graficas */
+.chart-box { position: relative; height: 280px; }
+
+/* ========== 6. TABLAS Y BADGES ========== */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { font-size: .75rem; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+tr:hover td { background: #f8fafc; }
+td.actions { display: table-cell; }
+td.actions > * { margin: 0 6px 4px 0; }
+/*.actions { display: flex; gap: 6px; flex-wrap: wrap; }*/
+
+/* Etiquetas de estado y sus colores */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.badge-ok { background: #dcfce7; color: #166534; }
+.badge-warn { background: #fef3c7; color: #92400e; }
+.badge-err { background: #fee2e2; color: #991b1b; }
+.badge-info { background: #e0f2fe; color: #075985; }
+.badge-gray { background: #e2e8f0; color: #334155; }
+
+/* ========== 7. BARRA DE PROGRESO ========== */
+.progress { height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress .bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width .4s; }
+
+/* ========== 8. LAYOUT DEL PANEL (sidebar + topbar + contenido) ========== */
+.shell { display: flex; min-height: 100vh; }
+/* [ROLES] Menu lateral de los tres roles */
+
+.sidebar { width: 250px; background: var(--primary-dark); color: #fff; display: flex; flex-direction: column; padding: 20px 14px;
+  position: fixed; inset: 0 auto 0 0; z-index: 30; transition: transform .25s; }
+.brand { font-size: 1.4rem; font-weight: 700; }
+.role-tag { font-size: .75rem; opacity: .7; margin-bottom: 24px; text-transform: uppercase; letter-spacing: .06em; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.sidebar a { color: #cbd5e1; padding: 10px 12px; border-radius: 8px; display: flex; gap: 10px; font-weight: 500; }
+.sidebar a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.sidebar a.active { background: var(--primary); color: #fff; }
+/* Zona derecha, deja espacio para el menu lateral */
+
+.main { flex: 1; margin-left: 250px; min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+/* Espacio de la pantalla activa */
+
+.content { padding: 24px; }
+.icon-btn { background: none; border: 0; font-size: 1.3rem; cursor: pointer; position: relative; }
+
+/* Boton del menu, solo visible en pantallas pequenas */
+.menu-btn { display: none; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; }
+
+/* Contador de notificaciones sin leer sobre la campana */
+.dot { position: absolute; top: -6px; right: -8px; background: var(--err); color: #fff; font-size: .65rem; border-radius: 999px; padding: 1px 6px; }
+
+/* Panel de notificaciones desplegable */
+.notif { position: relative; }
+.notif-panel { position: absolute; right: 0; top: 40px; width: 320px; max-height: 360px; overflow-y: auto; }
+.notif-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
+.notif-item.unread { font-weight: 600; }
+
+/* ========== 9. LANDING PAGE ========== */
+/* [COMO FUNCIONA] Pagina de inicio */
+.landing-nav { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+.brand-dark { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); }
+.logo-nav { height: 53px; width: auto; display: block; }
+.nav-links { display: flex; gap: 18px; align-items: center; }
+.nav-links a:not(.btn) {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px 10px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: #fff;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  transition: .15s;
+}
+.nav-links a:not(.btn):hover,
+.nav-links .btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Banner principal */
+.hero { position: relative; overflow: hidden; background: #0f172a; color: #fff; padding: 90px 0; text-align: center; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, .55); z-index: 1; }
+/* El texto queda por encima del video */
+.hero .container { position: relative; z-index: 2; }
+
+.hero h1 { font-size: 2.6rem; max-width: 760px; margin: 0 auto 16px; }
+.hero p { max-width: 620px; margin: 0 auto 28px; opacity: .92; font-size: 1.1rem; }
+.hero .btn { background: #fff; color: var(--primary-dark); margin: 0 6px; }
+.hero .btn-outline { background: transparent; color: #fff; border-color: #fff; }
+
+/* Secciones de la pagina de inicio */
+.section { padding: 64px 0; }
+.section h2 { text-align: center; font-size: 1.8rem; margin-bottom: 8px; }
+.section .sub { text-align: center; color: var(--muted); margin-bottom: 36px; }
+.step-num { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
+
+/* Titulos con borde */
+.titulo-borde {
+  display: inline-block;
+  border: 2px solid #142F4F;
+  background-color: #8E3B46;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 15px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.titulo-centrado {
+  display: table;
+  margin: 0 auto 12px;
+}
+
+/* Tarjetas de los pasos: un solo recuadro con borde y titulo relleno */
+.paso-card {
+  display: flex; flex-direction: column;
+  border: 2px solid #142F4F;
+  border-radius: 15px;
+  background: #F6F1E7;
+  box-shadow: 4px 4px 0 #142F4F;
+  overflow: hidden;
+}
+.paso-titulo {
+  background: #142F4F;
+  color: #fff;
+  border-bottom: 2px solid #142F4F;
+  padding: 12px 16px; margin: 0;
+  font-size: 1.05rem; font-weight: bold; text-align: center;
+}
+.paso-texto {
+  padding: 16px; flex: 1;
+  color: #1F2A37; font-size: .95rem;
+}
+/* [ROLES] Tarjetas de los perfiles con informacion desplegable */
+.grid-perfiles { align-items: start; }
+.perfil-card {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 24px 20px; text-align: center; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.perfil-card:hover, .perfil-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(15,23,42,.15);
+  outline: none;
+}
+.perfil-icono { font-size: 2rem; height: 44px; display: grid; place-items: center; margin-bottom: 8px; }
+.perfil-icono img { width: 44px; height: 36px; object-fit: contain; }
+.perfil-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.ver-mas {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--primary); color: var(--primary);
+  font-size: .85rem; font-weight: 600;
+  opacity: 0; transition: opacity .2s;
+}
+.perfil-card:hover .ver-mas, .perfil-card:focus-visible .ver-mas, .perfil-card.abierto .ver-mas { opacity: 1; }
+@media (hover: none) { .ver-mas { opacity: 1; } }
+.perfil-info {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  color: var(--muted); animation: aparecer .25s ease;
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Iconos de las tarjetas */
+.feature-icon img {
+  width: 40px;
+  height: 28px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+/* Pie de pagina */
+.footer { background: var(--primary-dark); color: #cbd5e1; text-align: center; padding: 24px 0; font-size: .9rem; }
+
+/* ========== 10. LOGIN / REGISTRO ========== */
+/* [COMO FUNCIONA] Pantallas de inicio de sesion, registro y recuperacion */
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(135deg, #dbeafe, #f1f5f9); }
+.auth-card { width: min(460px, 100%); }
+.auth-card h1 { margin-bottom: 4px; }
+.auth-card .muted { margin-bottom: 20px; display: block; }
+.auth-links { display: flex; justify-content: space-between; font-size: .88rem; margin-top: 14px; }
+.input-invalid { border-color: var(--err); }
+.link-back { display: inline-block; margin-bottom: 14px; font-size: .88rem; }
+
+/* ========== 11. COMPONENTES ESPECIFICOS ========== */
+.plaza-card { display: flex; flex-direction: column; gap: 8px; }
+.plaza-card .meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { background: #eff6ff; color: var(--primary-dark); font-size: .75rem; padding: 2px 8px; border-radius: 6px; }
+.locked { color: var(--muted); font-size: .85rem; }
+
+/* ========== 12. RESPONSIVE ========== */
+/* Ajustes para pantallas pequenas: el menu lateral se oculta */
+@media (max-width: 850px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; }
+  .main { margin-left: 0; }
+  .menu-btn { display: block; }
+  .hero h1 { font-size: 1.9rem; }
+  .nav-links a:not(.btn) { display: none; }
+}
+
+/* ========== 13. AJUSTES DE TEMA (colores y centrados personalizados) ========== */
+/* Color de los numeros */
+.stat .value { color: #142F4F; }
+/* [ROLES] Numeros de las tarjetas centrados, solo en el panel del administrador */
+.rol-admin .stat { text-align: center; }
+
+/* Horas por carrera: numeros centrados */
+app-admin-carreras th:not(:first-child) { text-align: center; }
+app-admin-carreras td:not(:first-child) input { display: block; margin: 0 auto; max-width: 120px; text-align: center; }
+
+/* Ventana emergente de confirmacion */
+.modal-fondo { position: fixed; inset: 0; background: rgba(15,23,42,.5); display: grid; place-items: center; z-index: 100; padding: 16px; }
+.modal { width: min(420px, 100%); }
+.modal h2 { margin-bottom: 8px; }
+.modal p { margin-bottom: 20px; }

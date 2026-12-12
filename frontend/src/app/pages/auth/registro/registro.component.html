@@ -1,0 +1,95 @@
+<!-- [LAYOUT: Grid] -->
+<div class="auth-page">
+  <div class="card auth-card">
+    <a routerLink="/" class="link-back">← Volver al inicio</a>
+    <h1>Crear cuenta</h1>
+    <span class="muted">Regístrate como estudiante o como empresa</span>
+
+    <div class="alert alert-ok" *ngIf="exito">
+      ¡Cuenta creada! <span *ngIf="tipo === 'empresa'">La coordinación debe aprobar tu empresa antes de publicar plazas. </span>Redirigiendo al inicio de sesión...
+    </div>
+    <div class="alert alert-err" *ngIf="error">{{ error }}</div>
+
+    <!-- [ROLES] Seleccion del tipo de cuenta -->
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="toolbar">
+      <button type="button" class="btn btn-sm" [class.btn-outline]="tipo !== 'estudiante'" (click)="tipo = 'estudiante'">Soy estudiante</button>
+      <button type="button" class="btn btn-sm" [class.btn-outline]="tipo !== 'empresa'" (click)="tipo = 'empresa'">Soy empresa</button>
+    </div>
+
+    <form #f="ngForm" (ngSubmit)="registrar(f)" novalidate>
+      <!-- [LAYOUT: Flexbox] -->
+      <div class="form-group">
+        <label for="nombre">{{ tipo === 'estudiante' ? 'Nombre completo' : 'Nombre del contacto responsable' }}</label>
+        <input id="nombre" name="nombre" [(ngModel)]="datos.nombre" #nombreCtrl="ngModel" required
+               [class.input-invalid]="enviado && nombreCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && nombreCtrl.invalid">Campo obligatorio.</span>
+      </div>
+
+      <!-- [ROLES] Campos solo para estudiante -->
+      <!-- [LAYOUT: Grid] -->
+      <div class="form-row" *ngIf="tipo === 'estudiante'">
+        <div class="form-group">
+          <label for="cuenta">Número de cuenta</label>
+          <input id="cuenta" name="cuenta" [(ngModel)]="datos.cuenta" #cuentaCtrl="ngModel" required pattern="[0-9]{8,12}"
+                 [class.input-invalid]="enviado && cuentaCtrl.invalid">
+          <span class="error-msg" *ngIf="enviado && cuentaCtrl.invalid">Solo números (8 a 12 dígitos).</span>
+        </div>
+        <div class="form-group">
+          <label for="carrera">Carrera</label>
+          <select id="carrera" name="carrera" [(ngModel)]="datos.carrera" #carreraCtrl="ngModel" required
+                  [class.input-invalid]="enviado && carreraCtrl.invalid">
+            <option value="">Selecciona...</option>
+            <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+          </select>
+          <span class="error-msg" *ngIf="enviado && carreraCtrl.invalid">Selecciona tu carrera.</span>
+        </div>
+      </div>
+
+      <!-- [ROLES] Campos solo para empresa -->
+      <!-- [LAYOUT: Grid] -->
+      <div class="form-row" *ngIf="tipo === 'empresa'">
+        <div class="form-group">
+          <label for="empresa">Nombre de la empresa</label>
+          <input id="empresa" name="empresa" [(ngModel)]="datos.empresa" #empresaCtrl="ngModel" required
+                 [class.input-invalid]="enviado && empresaCtrl.invalid">
+          <span class="error-msg" *ngIf="enviado && empresaCtrl.invalid">Campo obligatorio.</span>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" [(ngModel)]="datos.telefono" #telCtrl="ngModel" required
+                 [class.input-invalid]="enviado && telCtrl.invalid">
+          <span class="error-msg" *ngIf="enviado && telCtrl.invalid">Campo obligatorio.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" [(ngModel)]="datos.correo" #correoCtrl="ngModel" required email
+               [class.input-invalid]="enviado && correoCtrl.invalid">
+        <span class="error-msg" *ngIf="enviado && correoCtrl.invalid">Ingresa un correo válido.</span>
+      </div>
+
+      <!-- [LAYOUT: Grid] -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="clave">Contraseña</label>
+          <input id="clave" name="clave" type="password" [(ngModel)]="datos.clave" #claveCtrl="ngModel" required minlength="6"
+                 [class.input-invalid]="enviado && claveCtrl.invalid">
+          <span class="error-msg" *ngIf="enviado && claveCtrl.invalid">Mínimo 6 caracteres.</span>
+        </div>
+        <div class="form-group">
+          <label for="confirmar">Confirmar contraseña</label>
+          <input id="confirmar" name="confirmar" type="password" [(ngModel)]="datos.confirmar" required
+                 [class.input-invalid]="enviado && !clavesIguales">
+          <span class="error-msg" *ngIf="enviado && !clavesIguales">Las contraseñas no coinciden.</span>
+        </div>
+      </div>
+
+      <button class="btn btn-block" type="submit" [disabled]="exito || cargando">Registrarme</button>
+    </form>
+
+    <!-- [LAYOUT: Flexbox] -->
+    <div class="auth-links"><span>¿Ya tienes cuenta?</span><a routerLink="/login">Iniciar sesión</a></div>
+  </div>
+</div>

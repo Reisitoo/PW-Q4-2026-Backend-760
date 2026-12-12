@@ -10,6 +10,8 @@ public class Application
     [FirestoreProperty] public string StudentId { get; set; } = string.Empty;
     [FirestoreProperty] public string StudentName { get; set; } = string.Empty;
     [FirestoreProperty] public string PositionId { get; set; } = string.Empty;
+    [FirestoreProperty] public string PositionTitle { get; set; } = string.Empty;
+    [FirestoreProperty] public string CompanyName { get; set; } = string.Empty;
     [FirestoreProperty] public string CompanyId { get; set; } = string.Empty;
     [FirestoreProperty] public string Status { get; set; } = ApplicationStatus.Enviada;
     /// <summary>Rutas en Firebase Storage (/applications/documents/...).</summary>
